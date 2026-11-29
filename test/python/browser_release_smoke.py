@@ -60,7 +60,7 @@ def main():
                         raise AssertionError(result["error"])
                     return result["rows"]
 
-                assert query("SELECT version() AS version")[0]["version"] == "v2.0.0"
+                assert query("SELECT version() AS version")[0]["version"] == "v2.0.1"
                 if args.local:
                     repo = urljoin(args.page, "/repo").replace("'", "''")
                     query(f"INSTALL grainlift FROM '{repo}'")
@@ -70,7 +70,7 @@ def main():
                 version = query(
                     "SELECT extension_version FROM duckdb_extensions() WHERE extension_name='grainlift'"
                 )[0]["extension_version"]
-                assert version == "v0.6.1", version
+                assert version == "v0.7.0", version
                 if args.iroh_server:
                     page.evaluate("window.grainliftTest.irohEndpointId()")
                     uri = "grainlift+iroh://" + args.iroh_server

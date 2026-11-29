@@ -60,7 +60,7 @@ def main():
                         db.execute(f"LOAD '{extension}'")
                     assert db.execute(
                         "SELECT extension_version FROM duckdb_extensions() WHERE extension_name='grainlift'"
-                    ).fetchone() == ("v0.6.1",)
+                    ).fetchone() == ("v0.7.0",)
                     uri = f"grainlift+http://127.0.0.1:{port}"
                     db.execute(
                         f"CREATE SECRET gateway (TYPE grainlift, URI '{uri}', TARGET 'sqlite_demo', BEARER_TOKEN 'grainlift-test-token')"

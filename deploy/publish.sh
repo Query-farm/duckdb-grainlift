@@ -10,7 +10,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 ROOT="$(cd .. && pwd)"
 BUCKET=grainlift-demo
-ENGINE_REV="${ENGINE_REV:-v2.0.0}"
+ENGINE_REV="${ENGINE_REV:-v2.0.1}"
 SITE="$ROOT/browser-test/site"
 DIST="$ROOT/deploy/dist"
 

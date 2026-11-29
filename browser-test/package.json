@@ -8,7 +8,7 @@
     "build:shell": "esbuild shell-demo.js --bundle --format=esm --outfile=site/shell-demo.bundle.js && cp shell-build/crate/pkg/shell_bg.wasm node_modules/xterm/css/xterm.css site/"
   },
   "dependencies": {
-    "@haybarn/haybarn-wasm": "2.0.0-rc11",
+    "@haybarn/haybarn-wasm": "2.0.1-rc3",
     "apache-arrow": "^17.0.0",
     "xterm": "^5.3.0",
     "xterm-addon-fit": "^0.8.0",

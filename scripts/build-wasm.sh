@@ -4,7 +4,7 @@
 #   scripts/build-wasm.sh [wasm_threads|wasm_eh]     (default: wasm_threads, the COI build)
 #
 # Env:
-#   EMSDK_DIR            emsdk checkout with 6.0.13 activated (Haybarn 2.0) (default ~/Development/emsdk)
+#   EMSDK_DIR            emsdk checkout with 7.0.0 activated (Haybarn 2.0.1) (default ~/Development/emsdk)
 #   GRAINLIFT_SOURCE_DIR grainlift Cargo workspace (default ./grainlift)
 #   GRAINLIFT_BUILD_DIR  optional isolated build directory
 #   DEPLOY_DIR           optional: copy the .wasm into this local extension repository
@@ -43,7 +43,7 @@ esac
 emcmake cmake -G Ninja \
   -S "$SCRIPT_DIR/duckdb" -B "$BUILD_DIR" \
   -DCMAKE_BUILD_TYPE=Release \
-  -DDUCKDB_EXPLICIT_VERSION=v2.0.0 \
+  -DDUCKDB_EXPLICIT_VERSION=v2.0.1 \
   -DDUCKDB_EXTENSION_CONFIGS="$SCRIPT_DIR/extension_config.cmake" \
   -DWASM_LOADABLE_EXTENSIONS=1 \
   -DBUILD_EXTENSIONS_ONLY=1 \

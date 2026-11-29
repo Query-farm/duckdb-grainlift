@@ -23,7 +23,7 @@ jobs:
   build:
     uses: Query-farm/extension-ci-tools/.github/workflows/build.yml@b52447c89464f4f275a6de44a999c5512d47e1d8
     with:
-      duckdb_version: v2.0.0
+      duckdb_version: v2.0.1
       ci_tools_version: b52447c89464f4f275a6de44a999c5512d47e1d8
       groups: |
         main:
@@ -67,7 +67,7 @@ jobs:
         run: |
           extension=$(find artifacts -name grainlift.duckdb_extension -type f)
           test -n "$extension"
-          uv run --python 3.13 --with duckdb==2.0.0 python test/python/release_smoke.py "$extension"
+          uv run --python 3.13 --with duckdb==2.0.1 python test/python/release_smoke.py "$extension"
 
   deploy:
     needs: [build, gateway-smoke]
@@ -75,7 +75,7 @@ jobs:
     uses: Query-farm/extension-ci-tools/.github/workflows/_query_farm_deploy.yml@b52447c89464f4f275a6de44a999c5512d47e1d8
     with:
       extension_name: grainlift
-      duckdb_version: v2.0.0
+      duckdb_version: v2.0.1
       ci_tools_version: b52447c89464f4f275a6de44a999c5512d47e1d8
       exclude_archs: windows_amd64;windows_arm64;windows_amd64_mingw;windows_amd64_rtools;wasm_mvp;wasm_eh;wasm_threads;osx_amd64;linux_amd64_musl;linux_arm64_musl
       dry_run: ${{ inputs.dry_run == true }}

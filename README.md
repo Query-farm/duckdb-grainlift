@@ -12,8 +12,8 @@ grainlift service over Iroh through the page's Iroh adapter Worker.
 
 ## Using it
 
-The `v2.0` branch targets DuckDB 2.0.0 and Haybarn 2.0.0-rc11. The extension
-version is 0.6.1; its version is independent of the engine version. Native
+The `v2.0` branch targets DuckDB 2.0.1 and Haybarn 2.0.1-rc3. The extension
+version is 0.7.0 (Grainlift 0.7.0, vgi-rpc protocol 3.4); its version is independent of the engine version. Native
 Linux x86-64/ARM64 and macOS ARM64 builds are signed and published to Query.Farm:
 
 ```sql
@@ -155,7 +155,7 @@ git submodule update --init --recursive
 # Native (loads the engine's published httpfs extension for HTTP).
 GEN=ninja make release
 
-# DuckDB-WASM, COI (wasm_threads) and eh; needs emsdk 6.0.13 (Haybarn 2.0) and
+# DuckDB-WASM, COI (wasm_threads) and eh; needs emsdk 7.0.0 (Haybarn 2.0.1) and
 # rustup toolchain nightly-2026-05-20 with rust-src + wasm32-unknown-emscripten.
 scripts/build-wasm.sh wasm_threads
 scripts/build-wasm.sh wasm_eh
@@ -181,7 +181,7 @@ GRAINLIFT_URI=grainlift+http://127.0.0.1:8484 GRAINLIFT_TOKEN=grainlift-test-tok
 
 `test/sql/grainlift_postgres.test` needs `GRAINLIFT_PG=1` (skipped otherwise).
 Place the engine's `httpfs.duckdb_extension` beside Grainlift in
-`build/release/repository/v2.0.0/<platform>/` when running the SQL suite without
+`build/release/repository/v2.0.1/<platform>/` when running the SQL suite without
 building httpfs. The secret-boundary test requires no gateway or httpfs.
 
 On 2026-11-03, the DuckDB 2.0.0 macOS ARM64 build passed all 18 SQL test
@@ -209,7 +209,7 @@ completed deployment and npm publication. See the
 
 Browser: `browser-test/` is a small page on the published `@haybarn/haybarn-wasm`
 bundle. `npm install && npm run build`, copy the built `.wasm` files to
-`browser-test/repo/v2.0.0/<platform>/`, run `python3 serve.py 8080` (COOP/COEP
+`browser-test/repo/v2.0.1/<platform>/`, run `python3 serve.py 8080` (COOP/COEP
 headers), and open `http://127.0.0.1:8080/` (`?bundle=eh` for the eh build,
 `?irohKey=<hex>` to pin the browser's Iroh identity). `window.grainliftTest.sql()`
 runs SQL for automation. The page attaches the SQLite demo as `demo` and
@@ -271,7 +271,7 @@ workflow's `dry_run` option signs and verifies without uploading.
 For Haybarn, update `extensions/grainlift/description.yml` on the
 `haybarn-2.0` branch of `Query-farm-haybarn/haybarn-community-extensions` to
 the tested extension commit, then dispatch its `build.yml` with
-`extension_name=grainlift`, `duckdb_version=haybarn-v2.0.0-rc11`, and
+`extension_name=grainlift`, `duckdb_version=haybarn-v2.0.1-rc3`, and
 `deploy=true`. The engine submodule and browser npm dependency must match that
 release exactly. Keep the registry's `variegata` reference for older engines.
 
