@@ -19,7 +19,7 @@ def main():
     args = parser.parse_args()
     if (args.extension is None) == (not args.published):
         parser.error("provide an artifact path or --published")
-    assert duckdb.__version__ == "2.0.0", duckdb.__version__
+    assert duckdb.__version__ == "2.0.1", duckdb.__version__
     root = Path(__file__).resolve().parents[2]
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
